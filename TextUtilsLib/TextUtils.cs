@@ -42,6 +42,32 @@ public static class TextUtils
         return cleanedInput == reversedInput;
     }
 
+    /// <summary>
+    /// 計算指定字串中英文字母母音（a、e、i、o、u）的出現次數，不區分大小寫。
+    /// </summary>
+    /// <param name="text">要計算母音的字串。</param>
+    /// <returns>字串中英文字母母音的出現次數。</returns>
+    /// <exception cref="ArgumentNullException"><paramref name="text"/> 為 <see langword="null"/>。</exception>
+    public static int CountVowels(string text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+
+        var count = 0;
+        foreach (var character in text)
+        {
+            if (character is 'a' or 'A'
+                or 'e' or 'E'
+                or 'i' or 'I'
+                or 'o' or 'O'
+                or 'u' or 'U')
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
 // 計算句子中各單字出現次數的靜態方法 WordFrequency，忽略大小寫與標點符號，並回傳依出現次數由高到低排序的 Dictionary<string, int>
     public static Dictionary<string, int> WordFrequency(string input)
     {
